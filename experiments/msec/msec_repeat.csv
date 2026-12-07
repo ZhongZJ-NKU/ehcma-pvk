@@ -1,0 +1,11 @@
+﻿run,tag,kept,seen,verified_rate,report_mentions,recommended,pool,invalid_ids,invalid_share,carbazole,aryl_s,arene,tetra,pool_carbazole,pool_aryl_s,pool_arene,pool_tetra,error,seconds
+1,constrained_run1,69,100,0.9710144927536232,20,10,20,0,0.0,True,True,True,True,True,True,True,True,,829.3
+2,constrained_run2,63,85,0.9841269841269841,20,10,20,0,0.0,True,True,True,True,True,True,True,True,,1007.2
+3,constrained_run3,75,99,0.8666666666666667,20,10,20,0,0.0,True,True,True,False,True,True,True,True,,799.3
+4,constrained_run4,70,100,1.0,20,10,20,0,0.0,True,False,True,True,True,True,True,True,,487.2
+5,constrained_run5,76,100,0.868421052631579,20,10,20,0,0.0,True,True,True,True,True,True,True,True,,552.3
+6,constrained_run6,71,100,0.9577464788732394,20,10,20,0,0.0,True,True,True,True,True,True,True,True,,509.4
+7,constrained_run7,72,100,1.0,20,10,20,0,0.0,True,True,True,True,True,True,True,True,,701.5
+8,constrained_run8,62,84,0.8548387096774194,20,10,20,0,0.0,True,True,True,False,True,True,True,False,,926.1
+9,constrained_run9,73,100,0.9863013698630136,20,9,20,0,0.0,True,True,True,True,True,True,True,True,,537.8
+10,constrained_run10,69,100,0.9855072463768116,20,10,20,0,0.0,True,True,True,True,True,True,True,True,,476.6

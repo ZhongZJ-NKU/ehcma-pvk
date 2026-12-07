@@ -1,0 +1,9 @@
+{
+  "model": "AdaBoostRegressor",
+  "cv": "Random",
+  "split": "0.75",
+  "seed": 42,
+  "created": "2026-12-02T12:30:24",
+  "R2": 0.6339,
+  "MAE": 0.7795
+}

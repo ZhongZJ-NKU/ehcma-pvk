@@ -1,0 +1,9 @@
+{
+  "model": "LinearRegression",
+  "cv": "Random",
+  "split": "0.75",
+  "seed": 42,
+  "created": "2026-12-02T11:43:14",
+  "R2": 0.6827,
+  "MAE": 0.7026
+}

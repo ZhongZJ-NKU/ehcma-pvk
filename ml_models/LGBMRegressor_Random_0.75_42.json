@@ -1,0 +1,9 @@
+{
+  "model": "LGBMRegressor",
+  "cv": "Random",
+  "split": "0.75",
+  "seed": 42,
+  "created": "2026-12-02T12:36:12",
+  "R2": 0.8338,
+  "MAE": 0.4892
+}

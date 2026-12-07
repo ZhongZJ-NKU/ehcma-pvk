@@ -1,0 +1,9 @@
+{
+  "model": "SupportVectorRegression",
+  "cv": "Random",
+  "split": "0.75",
+  "seed": 42,
+  "created": "2026-12-02T11:45:37",
+  "R2": 0.7058,
+  "MAE": 0.603
+}

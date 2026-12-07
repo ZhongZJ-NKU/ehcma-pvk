@@ -1,0 +1,20 @@
+﻿metric,value
+device records,5059.0
+distinct compositions (identical 35-D vector),1548.0
+molecules,38.0
+unordered molecule pairs,199.0
+devices per composition (mean),3.27
+devices per composition (median),2.0
+devices per composition (max),18.0
+compositions measured once,440.0
+share of compositions that are replicated,0.7158
+share of devices in a replicated composition,0.913
+"within-composition SD, median (pp)",0.344
+"within-composition SD, mean (pp)",0.4
+"within-composition range, median (pp)",0.706
+compositions whose replicates share an identical PCE,0.0
+"replicate noise floor |PCE - median| (replicated, pp)",0.322
+variance between compositions,2.207
+variance within compositions,0.289
+ICC (between / total),0.884
+random-split test devices whose pair is also in training,0.9968

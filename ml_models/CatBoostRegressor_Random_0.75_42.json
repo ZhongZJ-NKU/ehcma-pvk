@@ -1,0 +1,9 @@
+{
+  "model": "CatBoostRegressor",
+  "cv": "Random",
+  "split": "0.75",
+  "seed": 42,
+  "created": "2026-12-02T13:10:43",
+  "R2": 0.8364,
+  "MAE": 0.4862
+}

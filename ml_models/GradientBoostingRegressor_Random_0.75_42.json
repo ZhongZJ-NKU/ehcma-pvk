@@ -1,0 +1,9 @@
+{
+  "model": "GradientBoostingRegressor",
+  "cv": "Random",
+  "split": "0.75",
+  "seed": 42,
+  "created": "2026-12-02T12:24:02",
+  "R2": 0.8279,
+  "MAE": 0.5011
+}

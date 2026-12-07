@@ -1,0 +1,9 @@
+{
+  "model": "KNeighborsRegressor",
+  "cv": "Random",
+  "split": "0.75",
+  "seed": 42,
+  "created": "2026-12-02T11:46:30",
+  "R2": 0.7138,
+  "MAE": 0.5867
+}

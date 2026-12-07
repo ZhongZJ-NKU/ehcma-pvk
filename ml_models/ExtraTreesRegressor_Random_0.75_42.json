@@ -1,0 +1,9 @@
+{
+  "model": "ExtraTreesRegressor",
+  "cv": "Random",
+  "split": "0.75",
+  "seed": 42,
+  "created": "2026-12-02T12:12:55",
+  "R2": 0.824,
+  "MAE": 0.4928
+}

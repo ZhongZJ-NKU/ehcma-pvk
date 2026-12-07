@@ -1,0 +1,9 @@
+{
+  "model": "XGBRegressor",
+  "cv": "Random",
+  "split": "0.75",
+  "seed": 42,
+  "created": "2026-12-02T12:33:01",
+  "R2": 0.8256,
+  "MAE": 0.5048
+}
