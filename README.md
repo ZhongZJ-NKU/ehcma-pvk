@@ -57,6 +57,7 @@ dispatch("acin")
 .
 ├── main.py              CLI entry + stage dispatcher
 ├── gui.py               PySide6 application
+├── experiments.py       Robustness / reproducibility figures
 ├── ehcma_main.ui        Qt Designer UI (required)
 ├── res.qrc              Qt resources -> res_rcc.py (auto-compiled)
 ├── environment.yml
@@ -64,7 +65,7 @@ dispatch("acin")
 ├── ml_training.py       AutoML over 12 regressors
 ├── ml_eval.py           SHAP beeswarm / dependence / waterfall / radar
 ├── dl_training.py       ACIN + BL_MLP baselines
-├── acin_analysis.py     ACIN gating spectrum + substructure gallery
+├── acin_spectrum.py     ACIN gating spectrum + substructure gallery
 ├── ablation.py          Feature / ACIN-gating ablation benchmarks
 ├── msec.py              VLM perception + verified-evidence CoT agent
 │
@@ -101,8 +102,12 @@ Set `RUN_STAGE` in `main.py` or call `dispatch("<stage>")`.
 | `acin_deletion` | `ACIN.pth` -> `benchmark/acin_deletion/` | Selective vs random deletion |
 | `acin_retrain` | `dl_inputs.csv` + `ACIN.pth` -> `benchmark/acin_retrain/` | Retrain after deletion |
 | `all_ablation` | - | Runs the three ablation stages sequentially |
+| `generalization` | `ml_inputs.csv` -> `experiments/generalization/` | Split tolerance and dataset structure |
+| `mechanism` | `ml_inputs.csv` -> `experiments/mechanism/` | OOF SHAP windows and homotypic control |
+| `ranking` | `ml_inputs.csv` -> `experiments/ranking/` | Partner ranking and device benchmark |
+| `msec` | `experiments/msec/msec_repeat.csv` -> `msec.png` | Set `EXPERIMENTS_INCLUDE_MSEC=True` to rerun MSEC |
 | `gui` | - | Launches PySide6 app |
-| `all` | - | Runs every stage not gated by `SKIP_*` |
+| `all` | - | Runs every stage not gated by `SKIP_*`; experiments are opt-in |
 
 ```text
 mol_calc ──┬──► ml ─────┬──────► eval ───────┐
@@ -125,6 +130,7 @@ mol_calc ──┬──► ml ─────┬──────► eval ─�
 | `EPOCHS`, `EARLY_STOP`, `LR`, `DROPOUT` | `1000`, `40`, `1e-3`, `0.3` | ACIN / BL_MLP |
 | `TOP_K`, `FIG_ROW`, `RENDER_ONLY` | `100`, `10`, `False` | Substructure gallery |
 | `SKIP_*` | `True` / `False` | Per-stage skip switch (`SKIP_<STAGE>`); `True` skips that stage, `False` runs it |
+| `EXPERIMENTS_INCLUDE_MSEC` | `False` | Rerun paid MSEC API repeats in the `msec` stage |
 | `LAUNCH_GUI` | `False` | Auto-open GUI on completion |
 
 ## Reproducibility
@@ -135,10 +141,11 @@ mol_calc ──┬──► ml ─────┬──────► eval ─�
 | AutoML | `BayesianOptimization(random_state=SEED)`; estimators seeded individually |
 | ACIN | Attribute declaration order in `ACIN.__init__` fixes initial weights; `dl_worker` re-seeds Python/NumPy/CPU/CUDA and pins cuDNN deterministic |
 | Checkpointing | `ACIN_checkpoint.pth` stores model + optimizer + scheduler + RNG states |
-| Feature ablation | 5 seeds, resumable via `benchmark/feature_ablation/task_results.csv` |
+| Ablation | 5 seeds (42-46) x 3 views x {MLP, CatBoost} + ACIN; resumable CSV |
+| Experiments | Composition/pair 5-fold + LOMO; 3:2, 1.67 eV, MACl = 1; MSEC x10 at T = 0 |
 
 > [!WARNING]
-> Renaming or reordering `ACIN` attributes changes RNG consumption, breaking bit-for-bit reproducibility and `.pth` compatibility.
+> Reproducibility assumes fixed inputs, split protocols and target conditions. Renaming or reordering `ACIN` attributes changes RNG consumption and breaks bit-for-bit reproducibility and `.pth` compatibility. MSEC is the exception: it calls an external LLM API and may return different fragment lists even at temperature 0; compare reruns at the class level, not fragment by fragment.
 
 ## MSEC Agent
 
